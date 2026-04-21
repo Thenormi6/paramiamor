@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Feliz Cumpleaños</title>
+  <link rel="icon" type="imagenes/icono.png" href="imagenes/icono.png">
+  <style>
+    body {
+      background: 
+        linear-gradient(135deg, rgba(255,154,158,0.6), rgba(250,208,196,0.6)),
+        url("imagenes/fondo.gif");
+      background-size: cover;      
+      background-position: center; 
+      background-repeat: no-repeat;
+      height: 100vh;
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Comic Sans MS', cursive, sans-serif;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.50);
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+      text-align: center;
+      max-width: 400px;
+    }
+
+    h1 {
+      color: #ff6f61;
+      margin-bottom: 10px;
+    }
+
+    p {
+      color: #333;
+      font-size: 18px;
+    }
+
+    img {
+      width: 100%;
+      border-radius: 15px;
+      margin-top: 15px;
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: space-around;
+      margin-top: 20px;
+      flex-wrap: wrap;
+    }
+
+    button, select {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 10px;
+      background: #ff6f61;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+      margin: 5px;
+    }
+
+    button:hover, select:hover {
+      background: #e85c50;
+    }
+
+    /* Modal responsive */
+    #myModal {
+      display: none;
+      position: fixed;
+      top: 0; 
+      left: 0;
+      width: 100%; 
+      height: 100%;
+      background: rgba(0,0,0,0.5);
+      overflow-y: auto; /* scroll si el texto es largo */
+    }
+
+    #myModal .modal-content {
+      background: white;
+      margin: 10% auto;
+      padding: 20px;
+      border-radius: 15px;
+      width: 90%;          /* ocupa casi todo el ancho en móviles */
+      max-width: 500px;    /* límite en pantallas grandes */
+      text-align: center;
+      box-sizing: border-box;
+      animation: fadeIn 0.5s ease; /* animación de entrada */
+    }
+
+    @keyframes fadeIn {
+      from {opacity: 0; transform: scale(0.9);}
+      to {opacity: 1; transform: scale(1);}
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>🎉 ¡Feliz Cumpleaños! 🎂</h1>
+    <p>Con todo mi amor para ti, humildemente 💖</p>
+    
+    <!-- Imagen que se actualizará -->
+    <img id="specialPhoto" src="foto1.jpg" alt="Foto especial">
+
+    <!-- Selector de fotos -->
+    <select id="photoSelector" onchange="changePhoto()">
+      <option value="imagenes/foto1.jpeg">Tu cumpleaños pasado</option>
+      <option value="imagenes/foto2.jpeg">Lleno de besos</option>
+      <option value="imagenes/foto 3.png">Tú y yo por siempre 💜💚</option>
+    </select>
+
+    <div class="buttons">
+      <!-- Selector de canciones -->
+      <select id="songSelector">
+        <option value="canciones/Materia gris.mp3">Nuestra canción 1 🎶</option>
+        <option value="canciones/Yellow hearts.mp3">Nuestra canción 2 💕</option>
+        <option value="canciones/Digital love.mp3">Nuestra canción 3 🌙</option>
+      </select>
+      <button onclick="playSelected()">Reproducir</button>
+      <button onclick="stopSelected()">Detener</button>
+      <button onclick="openMessage()">Para leer 📖</button>
+    </div>
+
+    <audio id="music"></audio>
+  </div>
+
+  <!-- Modal para el mensaje -->
+  <div id="myModal">
+    <div class="modal-content">
+      <span style="float:right; cursor:pointer; font-size:24px;" onclick="closeMessage()">&times;</span>
+      <h2>Para mi dulce princesa 💌</h2>
+      <p>
+        Mi niña preciosa, en este día tan especial quiero abrir mi corazón y decirte todo lo que me haces sentir. Desde que llegaste a mi vida, cada mañana brilla con más fuerza y cada noche me siento el hombre más afortunado, no solo por estar contigo, sino por tener el dulce privilegio de dormir con el pensamiento: “Hoy volveré a soñar con ella”.
+
+        Me parece tan hermoso compartir contigo tantas etapas de mi vida. Me encanta cada uno de tus detalles: tu risa contagiosa, la manera en que te iluminas cuando estás feliz, o cómo arrugas tu nariz cuando quieres ocultar tu sonrojo. Y también valoro esos gestos que escondes, no por pena, sino para no preocuparme. Porque siendo sincero, siempre me conmueven, ya que tú, mi niña bonita, mi princesa hermosa, eres quien me devuelve la energía después de un día difícil, quien me acompaña en mis momentos grises y quien tantas veces ha dado ritmo, luz y vida a mis días.
+
+        Por todo eso y más, hoy te digo con todo mi ser: “Amor mío, te amo tanto. Con toda mi humilde existencia deseo seguir compartiendo mi tiempo contigo. Porque una vez lo dije y lo repetiré siempre: quiero pasar los últimos días de mi vida a tu lado. Agradezco al cielo haberte encontrado de nuevo, porque llenas de esperanza y amor mi corazón. Y ahora, amada mía, ¿te gustaría seguir conmigo hasta el resto de nuestros días?”
+      </p>
+    </div>
+  </div>
+
+  <script>
+    // Música
+    function playSelected() {
+      const selector = document.getElementById('songSelector');
+      const music = document.getElementById('music');
+      music.src = selector.value;
+      music.play();
+    }
+
+    function stopSelected() {
+      const music = document.getElementById('music');
+      music.pause();
+      music.currentTime = 0; // Reinicia al inicio
+    }
+
+    // Fotos
+    function changePhoto() {
+      const selector = document.getElementById('photoSelector');
+      const photo = document.getElementById('specialPhoto');
+      photo.src = selector.value;
+    }
+
+    // Mensaje
+    function openMessage() {
+      document.getElementById('myModal').style.display = "block";
+    }
+
+    function closeMessage() {
+      document.getElementById('myModal').style.display = "none";
+    }
+  </script>
+</body>
+</html>
